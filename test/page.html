@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--primary-text-color:#e1e1e1;--primary-color:#03a9f4;--error-color:#db4437}
+body{margin:0;padding:24px;background:#111;font-family:Roboto,-apple-system,Helvetica,Arial,sans-serif;width:640px}
+</style>
+<body><camera-wall-card id="c"></camera-wall-card>
+<script>
+// Test harness only: stand-in for ha-card, which Home Assistant provides. Pictures are generated placeholder SVGs, not real camera frames.
+customElements.define("ha-card",class extends HTMLElement{constructor(){super();this.style.cssText="display:block;background:#1c1c1c;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.5);color:#e1e1e1"}});
+</script>
+<script type="module">
+import "../camera-wall-card.js";
+const st=(state,a)=>({state,attributes:a});
+const hass={hassUrl:p=>p,states:{
+ "camera.front":st("idle",{friendly_name:"Front porch",entity_picture:"/cams/front.svg"}),
+ "camera.back":st("idle",{friendly_name:"Back yard",entity_picture:"/cams/back.svg"}),
+ "camera.garage":st("idle",{friendly_name:"Garage",entity_picture:"/cams/garage.svg"}),
+ "camera.drive":st("idle",{friendly_name:"Driveway",entity_picture:"/cams/drive.svg"}),
+ "binary_sensor.back_motion":st("on",{}),
+ "binary_sensor.front_motion":st("off",{})}};
+const c=document.getElementById("c");
+c.setConfig({title:"Cameras",cameras:[{entity:"camera.front",motion_entity:"binary_sensor.front_motion"},{entity:"camera.back",motion_entity:"binary_sensor.back_motion"},"camera.garage","camera.drive"]});
+c.hass=hass;
+setTimeout(()=>document.title="ready",600);
+</script>
