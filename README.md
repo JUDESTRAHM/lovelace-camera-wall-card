@@ -1,63 +1,65 @@
-# HA Card Template
+# Camera Wall Card
 
-![Illustrative preview of the example card](docs/preview.svg)
+A Lovelace card for Home Assistant that shows one large camera and a strip of thumbnails for the rest. Click a thumbnail to focus that camera. When a camera's motion sensor turns on, the card jumps to it. No dependencies, one JavaScript file, a visual editor included.
 
-Reusable starter for Home Assistant Lovelace custom cards. **This repository is a development template, not a finished card for the HACS catalog.**
+![Camera Wall Card](https://raw.githubusercontent.com/JUDESTRAHM/lovelace-camera-wall-card/main/screenshot.png)
 
-## Features
-- Minimal working custom card and visual editor with entity selection, accent color and name visibility.
-- Seven languages: English, Spanish, Portuguese, French, German, Italian and Dutch.
-- Responsive styling using Home Assistant theme variables, HTML escaping and safe unavailable states.
-- `hacs.json`, HACS validation workflow, Node.js syntax and smoke tests.
-- `main` for reviewed code; `develop` for changes.
+_The screenshot is rendered from a mocked `hass` object in a test page (see `test/`) with generated placeholder pictures, not real camera frames. This card has not been tested in a real Home Assistant install yet; please report anything that differs._
 
-## Create a new card
-1. Click **Use this template** (repository owner must enable **Template repository** in Settings).
-2. Follow [New project checklist](docs/NEW_PROJECT.md) to rename the card, editor, resource and tests.
-3. Replace sample functionality, customize the editor, document the configuration and test on Home Assistant.
-4. Validate using `node --check ha-card-template.js` and `node --test tests/card.test.cjs`.
-5. Publish a release and request inclusion in HACS **only for the finished, validated project**.
+## Install
 
-### Example configuration
+HACS: open HACS, search for "Camera Wall Card" under Frontend, download, reload the browser.
+
+Manual: copy `camera-wall-card.js` to `config/www/`, then add a dashboard resource `/local/camera-wall-card.js` of type `JavaScript module`.
+
+## Use
+
+Add the card from the card picker ("Camera Wall Card") or in YAML. It works well on a dashboard view of type "Panel (1 card)".
+
 ```yaml
-type: custom:ha-card-template
-entity: sensor.example
-accent: "#00a6d6"
-show_name: true
+type: custom:camera-wall-card
+title: Cameras
+thumb_position: left
+update_interval: 1
+thumb_interval: 10
+focus_motion: true
+show_capture_buttons: true
+cameras:
+  - entity: camera.front_porch
+    motion_entity: binary_sensor.front_porch_motion
+  - entity: camera.back_yard
+    name: Back yard
+    motion_entity:
+      - binary_sensor.back_yard_motion
+      - binary_sensor.back_gate
+  - camera.garage
 ```
-Load `ha-card-template.js` as a Lovelace JavaScript module before using the example card. No user-specific entities or credentials are included.
 
-## Scope
-The editor and sample entity card are functional starting points, **not** a complete block-based card builder. Reuse architectural patterns rather than copying XPeng/Snapmaker hardware-specific behavior. A future universal card is a separate project.
+| Key | Description | Default |
+| --- | --- | --- |
+| `cameras[]` | Camera entity id, or an object with `entity`, `name`, `motion_entity` (one id or a list; state `on` counts as motion). | required |
+| `title` | Optional heading. | none |
+| `thumb_position` | `left`, `right`, `top`, `bottom` or `none`. | `left` |
+| `update_interval` | Seconds between refreshes of the main picture (minimum 0.5). | 1 |
+| `thumb_interval` | Seconds between refreshes of the thumbnails (minimum 0.5). | 10 |
+| `focus_motion` | Switch to a camera when its motion sensor turns on. Thumbnails with motion are outlined either way. | true |
+| `show_capture_buttons` | Show the snapshot button. | true |
+| `camera_view` | `auto` shows refreshing still pictures; `live` uses Home Assistant's stream player (`ha-camera-stream`) for the main view when the `stream` integration is set up. | `auto` |
 
----
+Refresh timers run only while the card is on screen. The snapshot button saves the current picture as a JPEG through the browser; like any download it may not work in the companion apps.
 
-# Plantilla de tarjetas Home Assistant
+## Coming from `custom:surveillance-card`
 
-Base reutilizable para desarrollar tarjetas personalizadas de Lovelace. **Este repositorio es una plantilla de desarrollo, no una tarjeta terminada para el catálogo de HACS.**
+These keys use the same names and meaning, so most configs work after changing the card type: `cameras` (`entity`, `motion_entity` as a string or a list), `thumb_interval`, `update_interval`, `show_capture_buttons`, `focus_motion`, `camera_view` (`live`), `thumb_position`. Change `type: custom:surveillance-card` to `type: custom:camera-wall-card`, remove the old resource, and check the card.
 
-## Funciones
-- Tarjeta mínima y editor visual con selección de entidad, color de acento y visibilidad del nombre.
-- Siete idiomas: inglés, español, portugués, francés, alemán, italiano y neerlandés.
-- Diseño adaptable mediante variables de tema de Home Assistant, escape de HTML y gestión de estados no disponibles.
-- Configuración `hacs.json`, validación HACS, pruebas sintácticas y pruebas básicas Node.js.
-- Rama `main` para código revisado y `develop` para desarrollo.
+Not supported: `recording_duration` and the record button (only single snapshots), and downloading frames in a loop. The key is ignored if present.
 
-## Crear una tarjeta nueva
-1. Pulsa **Use this template** (el propietario debe activar **Template repository** en Settings).
-2. Sigue la [lista de nuevo proyecto](docs/NEW_PROJECT.md) para renombrar tarjeta, editor, recurso y pruebas.
-3. Sustituye la lógica de ejemplo, personaliza el editor, documenta las opciones y prueba en Home Assistant.
-4. Ejecuta `node --check ha-card-template.js` y `node --test tests/card.test.cjs`.
-5. Publica una Release y solicita la inclusión en HACS **solo cuando el proyecto nuevo esté terminado y validado**.
+## Development
 
-### Configuración de ejemplo
-```yaml
-type: custom:ha-card-template
-entity: sensor.example
-accent: "#00a6d6"
-show_name: true
 ```
-Antes de usarla, añade `ha-card-template.js` como recurso JavaScript de Lovelace. No se incluyen entidades ni credenciales personales.
+npm install
+npm test        # jsdom tests against a mocked hass
+npm run screenshot
+```
 
-## Alcance
-El editor y la tarjeta de ejemplo son puntos de partida funcionales, **no** un constructor completo de bloques. La futura tarjeta universal será un proyecto independiente.
+MIT licensed. This is an independent implementation; it contains no code from other cards.
