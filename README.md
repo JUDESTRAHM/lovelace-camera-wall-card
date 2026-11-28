@@ -86,6 +86,8 @@ sections:
 
 8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
 
+Free dashboard guides with copy-paste YAML: https://dashpack.judestrahm.workers.dev/guides/ Related guide: https://dashpack.judestrahm.workers.dev/guides/home-assistant-camera-dashboard/
+
 ## Coming from `custom:surveillance-card`
 
 These keys use the same names and meaning, so most configs work after changing the card type: `cameras` (`entity`, `motion_entity` as a string or a list), `thumb_interval`, `update_interval`, `show_capture_buttons`, `focus_motion`, `camera_view` (`live`), `thumb_position`. Change `type: custom:surveillance-card` to `type: custom:camera-wall-card`, remove the old resource, and check the card.
@@ -106,6 +108,8 @@ Not supported: `recording_duration` and the record button (only single snapshots
 - [lovelace-light-controls-row](https://github.com/JUDESTRAHM/lovelace-light-controls-row): Home Assistant entities-card row for lights: toggle, brightness, color temperature, color sliders, picker and buttons (HACS custom repository; default listing pending)
 - [lovelace-media-shelf-card](https://github.com/JUDESTRAHM/lovelace-media-shelf-card): Home Assistant card: browse playlists or albums of a media player as a cover grid, pick the speaker, tap to play (HACS custom repository; default listing pending)
 - [lovelace-light-popup-sheet-card](https://github.com/JUDESTRAHM/lovelace-light-popup-sheet-card): Home Assistant light tile that opens a full-screen sheet with a big brightness slider and action buttons. Replaces the unmaintained light-popup-card (HACS custom repository; default listing pending)
+- [Card Gate](https://github.com/JUDESTRAHM/lovelace-card-gate): put any card behind a password or confirm tap.
+- [Radio Picker Card](https://github.com/JUDESTRAHM/lovelace-radio-picker-card): radio station picker.
 
 ## Development
 
