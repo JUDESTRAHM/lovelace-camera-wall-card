@@ -48,11 +48,61 @@ cameras:
 
 Refresh timers run only while the card is on screen. The snapshot button saves the current picture as a JPEG through the browser; like any download it may not work in the companion apps.
 
+## Example dashboard
+
+A small sample view you can paste into the raw configuration editor (replace the placeholder entity ids with your own):
+
+```yaml
+title: Cameras
+path: cameras
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    cards:
+      - type: custom:camera-wall-card
+        title: Cameras
+        thumb_position: left
+        focus_motion: true
+        cameras:
+          - entity: camera.front_porch
+            motion_entity: binary_sensor.front_porch_motion
+          - entity: camera.back_yard
+            name: Back yard
+          - camera.garage
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: tile
+            entity: light.office
+          - type: tile
+            entity: climate.thermostat
+          - type: tile
+            entity: cover.garage_door
+          - type: tile
+            entity: lock.front_door
+```
+
+8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
+
 ## Coming from `custom:surveillance-card`
 
 These keys use the same names and meaning, so most configs work after changing the card type: `cameras` (`entity`, `motion_entity` as a string or a list), `thumb_interval`, `update_interval`, `show_capture_buttons`, `focus_motion`, `camera_view` (`live`), `thumb_position`. Change `type: custom:surveillance-card` to `type: custom:camera-wall-card`, remove the old resource, and check the card.
 
 Not supported: `recording_duration` and the record button (only single snapshots), and downloading frames in a loop. The key is ignored if present.
+
+## More cards by the same author
+
+- [activity-feed-card](https://github.com/JUDESTRAHM/activity-feed-card): Activity feed card for Home Assistant: entity changes, calendar events and notifications in one timeline (maintained replacement for home-feed-card) (in HACS default)
+- [lovelace-room-banner-card](https://github.com/JUDESTRAHM/lovelace-room-banner-card): Home Assistant Lovelace card: a linkable room banner with a heading and live entity glances. Dependency-free, with a visual editor (in HACS default)
+- [lovelace-glance-weather-card](https://github.com/JUDESTRAHM/lovelace-glance-weather-card): A compact Home Assistant weather card: condition, temperature, high/low and a few details, with a visual editor (in HACS default)
+- [lovelace-round-sensor-card](https://github.com/JUDESTRAHM/lovelace-round-sensor-card): Circular gauge card for Home Assistant: one sensor as a ring with color stops. Maintained replacement for circle-sensor-card (in HACS default)
+- [lovelace-board-monitor-card](https://github.com/JUDESTRAHM/lovelace-board-monitor-card): Status card for single-board computers reporting over MQTT: temperature, CPU, memory, disk, OS, updates (in HACS default)
+- [lovelace-entity-panel-card](https://github.com/JUDESTRAHM/lovelace-entity-panel-card): Shows the controls of an entity's more-info dialog inline as a Home Assistant card (in HACS default)
+- [lovelace-zha-device-table-card](https://github.com/JUDESTRAHM/lovelace-zha-device-table-card): Sortable table of ZHA (Zigbee) devices with LQI, RSSI, availability and last seen for Home Assistant dashboards (in HACS default)
+- [lovelace-desk-height-card](https://github.com/JUDESTRAHM/lovelace-desk-height-card): Sit/stand desk card for Home Assistant: live height, animated desk drawing, up/down/stop and height presets. Replaces the unmaintained linak-desk-card (in HACS default)
+- [lovelace-energy-wheel-card](https://github.com/JUDESTRAHM/lovelace-energy-wheel-card): Home Assistant card: solar, grid, home and battery as a wheel of animated arrows, with power, energy and money views (HACS custom repository; default listing pending)
 
 ## Development
 
